@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient vector space includes zero, which is subsequently excluded from the set of points on a line.",
+      "clause": "ambient-symplectic-form",
+      "conclusion": "The pairing vanishes exactly for commuting canonical Pauli observables by the correspondence on page three.",
+      "definitions": "Each coordinate has an X exponent and a Z exponent, and the form sums the two crossed products.",
+      "dependencies": "The first section, equations one through three, supplies the ambient form and the coordinate identification.",
+      "hypotheses": "The field has characteristic two, so the minus signs of the published formula become plus signs.",
+      "nonvacuity": "The two standard X and Z coordinate vectors on the first qubit have pairing one, verifying the ambient form is nonzero.",
+      "quantifiers": "Both arguments range over all four binary coordinate pairs, with the index running over the four qubits.",
+      "scope_and_credit": "The paper uses Z then X coordinates. Exchanging both entries at each site preserves the form and each assigned Pauli matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero radical vector would be collinear with all fourteen other points. A point of a doily has six collinear neighbors.",
+      "clause": "linear-doily",
+      "conclusion": "Its fifteen nonzero vectors form the rank-two symplectic polar space, and every linear doily gives such a subspace.",
+      "definitions": "The condition on every vector orthogonal to U says precisely that the radical of the form restricted to U is zero.",
+      "dependencies": "The projective span definition is in section two subsection two, and the doily incidence properties are in section one.",
+      "hypotheses": "The dimension is four over the binary field, so the span is projectively a three-dimensional space.",
+      "nonvacuity": "The coordinate subspace supported on the first two qubits has dimension four and a nondegenerate restricted form.",
+      "quantifiers": "The variable U runs over submodules of the same eight-dimensional ambient vector space.",
+      "scope_and_credit": "The criterion uses the linear doilies of the five authors and excludes both degenerate subspaces and quadratic doilies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including zero in the test over U changes no restriction. Nondegeneracy makes U and its partner meet only at zero.",
+      "clause": "polar-partner",
+      "conclusion": "That orthogonal complement has dimension four and zero radical, so it gives the unique linear doily whose points commute with all points of U.",
+      "definitions": "The polar partner is determined by the zero pairing condition with the whole first member.",
+      "dependencies": "The relation follows from nondegeneracy of the ambient form and the commutation criterion of section one.",
+      "hypotheses": "A nondegenerate four-dimensional U in the eight-dimensional symplectic space has a complementary orthogonal subspace.",
+      "nonvacuity": "The coordinate subspaces supported on the first and last two qubits are mutual orthogonal complements.",
+      "quantifiers": "For each point candidate in the ambient space the test quantifies over every vector of U.",
+      "scope_and_credit": "The first substantive paragraph of section six identifies this exact partner in the four-qubit symplectic space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local label contributes identity. A global commuting pair has exponent zero or two, so the negative predicate tests the correct real sign.",
+      "clause": "pauli-product-sign",
+      "conclusion": "The local exponent uses the two input phases, subtracts the phase for their sum, and adds the sign from crossing Z with X. The product is negative identity at total exponent two modulo four.",
+      "definitions": "Writing the local operator as a power of i times X to its binary X exponent and Z to its binary Z exponent gives the four canonical labels.",
+      "dependencies": "The ordinary Pauli multiplication table on page three fixes the signs. The third canonical tensor product squares to the identity.",
+      "hypotheses": "The candidate points commute globally. The three canonical tensor products can then be multiplied in any order.",
+      "nonvacuity": "For the two-qubit line with labels XX, ZZ, and YY, the two local X then Z products each have exponent three. The total exponent is two modulo four.",
+      "quantifiers": "The local exponent uses the binary coordinates at one qubit, and the global test sums over all four qubits.",
+      "scope_and_credit": "The matrix convention is the original paper convention transported by the same exchange of binary coordinates at each qubit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, repeated points and noncommuting pairs cannot give lines. Permuting the three points leaves their commuting product unchanged.",
+      "clause": "negative-line-count",
+      "conclusion": "All negative lines have a representative in the filter, and its image in finite sets counts each unordered triple once.",
+      "definitions": "A line is the unordered set of two distinct nonzero orthogonal points and their binary sum.",
+      "dependencies": "The line geometry follows from the binary totally isotropic subspaces of section one, and the negative sign uses its Pauli convention.",
+      "hypotheses": "Because each member is a subspace, the third point belongs to it. Characteristic two and distinctness give three distinct nonzero points.",
+      "nonvacuity": "Each rank-two symplectic space has fifteen lines. The coordinate doily contains the negative line with labels XX, ZZ and YY on its two supporting qubits.",
+      "quantifiers": "The filter ranges over all ordered ambient pairs and then selects representatives with both points in the designated subspace.",
+      "scope_and_credit": "Page three defines a negative line by the ordinary product of its three observables. The finite-set image implements the requested cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping partners leaves both coordinates unchanged. Equal counts occupy both entries, even though the two members are distinct.",
+      "clause": "unordered-count-representation",
+      "conclusion": "The two equalities identify the first and second coordinates with the smaller and larger counts, respectively.",
+      "definitions": "The minimum and maximum of the two counts encode an unordered pair while retaining both entries.",
+      "dependencies": "This encoding uses orthogonal complementation as an involution and the finite negative-line cardinality for both members.",
+      "hypotheses": "The admissible witnesses are exactly the four-dimensional nondegenerate subspaces, paired with their orthogonal complements.",
+      "nonvacuity": "The complementary coordinate doilies on the first and last two qubits have the same count under relabeling of qubits.",
+      "quantifiers": "Each witness U designates both members of one polar pair, and each member gives one natural-number count.",
+      "scope_and_credit": "Page twenty treats pairs symmetrically and expressly reports examples with equal negative-line counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All list entries are sorted. Reversed unequal entries, zero entries and other unlisted pairs are outside the proposed classification.",
+      "clause": "classification-both-directions",
+      "conclusion": "The forward implication excludes every unlisted pair. The backward implication requires a realizing polar pair for every listed entry.",
+      "definitions": "The finite set on the right contains exactly the nine ordered representatives displayed in the frozen manuscript.",
+      "dependencies": "The nine entries come from the separately recorded finite enumeration. The target asks for both implications as proof obligations.",
+      "hypotheses": "The witness on the left must be a linear four-qubit doily, with its second count taken from the precise polar partner.",
+      "nonvacuity": "The recorded enumeration has a positive frequency and a witness basis for every listed entry and includes the equal-count cases.",
+      "quantifiers": "The statement universally quantifies over both natural-number entries and uses an existential witness for each realized pair.",
+      "scope_and_credit": "The five authors posed the classification question on page twenty. The publication candidate supplies the nine-pair list, with the appendix providing individual-doily statistics.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28b9a69cb243ae9cf94cee038ccf9718884127c03f76e426ab3eb64b7b2c9e3d",
+  "repository": "lean4human/L4H-20261211-233112-AF64-FourQubitLinearDoilyPolarPairNegativeLineCounts",
+  "reviewer_operation": "site-review-K7pcjq15wOu3FIfcZ702l9RDQus7JpHAxdBiQVSG4yw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first substantive paragraph of section six reaches the explicit negative-line count question on page twenty. The proposal covers the ambient pairing and coordinate convention, the linear doily and its uniquely determined polar partner, and the negative-line predicate and cardinality. Sorting retains equal counts and removes dependence on the orientation of the polar pair. The universal equivalence covers realizability and exhaustiveness for the separately proposed nine pairs. The authors report some equal-count cases that they checked by hand.",
+  "source_digest": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0",
+  "target_id": "proposition"
+}

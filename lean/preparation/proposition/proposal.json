@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V=(\\mathbb F_2^2)^4$. For $u=((x_j,z_j))_{j=1}^4$ and $v=((y_j,t_j))_{j=1}^4$, use the symplectic form\n$$B(u,v)=\\sum_{j=1}^4(x_jt_j+z_jy_j).$$",
+      "id": "ambient-symplectic-form",
+      "lean_fragment": "  let V := Fin 4 → ZMod 2 × ZMod 2\n  let pairing (u v : V) : ZMod 2 :=\n    Finset.sum Finset.univ fun j : Fin 4 =>\n      (u j).1 * (v j).2 + (u j).2 * (v j).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linear four-qubit doily is represented by a four-dimensional subspace $U\\le V$ on which the restricted form is nondegenerate. Its points are the nonzero vectors of $U$.",
+      "id": "linear-doily",
+      "lean_fragment": "  let isLinearDoily (U : Submodule (ZMod 2) V) : Prop :=\n    Module.finrank (ZMod 2) U = 4 ∧\n      ∀ u ∈ U, (∀ v ∈ U, pairing u v = 0) → u = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its polar partner is the linear doily represented by the orthogonal complement\n$$U^\\perp=\\{v\\in V:B(v,u)=0\\text{ for all }u\\in U\\}.$$",
+      "id": "polar-partner",
+      "lean_fragment": "  let inPolarPartner (U : Submodule (ZMod 2) V) (v : V) : Prop :=\n    ∀ u ∈ U, pairing v u = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assign the single-qubit matrices $I,X,Z,Y$ to the binary labels $(0,0),(1,0),(0,1),(1,1)$, respectively. Here $I$ is the two-dimensional identity, $X$ and $Z$ are the standard Pauli matrices, and $Y=iXZ$. Let $P(u)$ be the tensor product of the four matrices assigned to $u$, in qubit order. For distinct nonzero $u,v\\in U$ with $B(u,v)=0$, the unordered triple $\\{u,v,u+v\\}$ is a line of the doily. Count each triple once. It is negative if the ordinary matrix product $P(u)P(v)P(u+v)$ is $-I_{16}$.",
+      "id": "pauli-product-sign",
+      "lean_fragment": "  -- Binary labels record the X and Z exponents in that order.\n  -- The canonical Pauli matrix with both exponents equal to one is iXZ.\n  let bitProduct (u : ZMod 2 × ZMod 2) : ZMod 4 :=\n    ((u.1.val * u.2.val : ℕ) : ZMod 4)\n  let localExponent (u v : ZMod 2 × ZMod 2) : ZMod 4 :=\n    bitProduct u + bitProduct v - bitProduct (u + v) +\n      2 * ((u.2.val * v.1.val : ℕ) : ZMod 4)\n  let negativeLineCount (points : V → Prop) : ℕ :=\n    let representatives := (Finset.univ : Finset (V × V)).filter fun p =>\n      points p.1 ∧ points p.2 ∧ p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ p.1 ≠ p.2 ∧\n        pairing p.1 p.2 = 0 ∧\n        (Finset.sum Finset.univ fun j : Fin 4 => localExponent (p.1 j) (p.2 j)) = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct nonzero $u,v\\in U$ with $B(u,v)=0$, the unordered triple $\\{u,v,u+v\\}$ is a line of the doily. Count each triple once.",
+      "id": "negative-line-count",
+      "lean_fragment": "  let negativeLineCount (points : V → Prop) : ℕ :=\n    let representatives := (Finset.univ : Finset (V × V)).filter fun p =>\n      points p.1 ∧ points p.2 ∧ p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ p.1 ≠ p.2 ∧\n        pairing p.1 p.2 = 0 ∧\n        (Finset.sum Finset.univ fun j : Fin 4 => localExponent (p.1 j) (p.2 j)) = 2\n    -- The image counts each unordered triple once.\n    (representatives.image fun p => ({p.1, p.2, p.1 + p.2} : Finset V)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Which unordered pairs of negative-line counts occur for a linear four-qubit doily and its polar partner? Let $n(U)$ be the number of negative lines in the doily of $U$. Record the counts as the ordered pair $(\\min(n(U),n(U^\\perp)),\\max(n(U),n(U^\\perp)))$ so that an equal-count pair retains both entries.",
+      "id": "unordered-count-representation",
+      "lean_fragment": "    (∃ U : Submodule (ZMod 2) V,\n      let first := negativeLineCount fun v => v ∈ U\n      let second := negativeLineCount (inPolarPartner U)\n      isLinearDoily U ∧ min first second = m ∧ max first second = n) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposed complete list for the Lean target is\n$$\\{(3,3),(3,5),(3,7),(3,11),(5,5),(5,7),(7,7),(7,9),(9,9)\\}.$$\nProve that a pair of natural numbers occurs in this representation if and only if it belongs to the list.",
+      "id": "classification-both-directions",
+      "lean_fragment": "  let possiblePairs : Finset (ℕ × ℕ) :=\n    {(3, 3), (3, 5), (3, 7), (3, 11), (5, 5), (5, 7), (7, 7), (7, 9), (9, 9)}\n  exact ∀ m n : ℕ,\n    (∃ U : Submodule (ZMod 2) V,\n      let first := negativeLineCount fun v => v ∈ U\n      let second := negativeLineCount (inPolarPartner U)\n      isLinearDoily U ∧ min first second = m ∧ max first second = n) ↔\n    (m, n) ∈ possiblePairs",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05b89849c20ca30ea257e4d8a9b6b35e02fe90e7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states an exact nine-pair classification for linear four-qubit polar pairs. It asks for both realizability of every listed pair and exhaustiveness.",
+      "credit": "Axel Muller, Metod Saniga, Alain Giorgetti, Henri de Boutray and Frédéric Holweck posed the question and reported examples with equal counts. The proposed list comes from the publication candidate’s separately recorded enumeration.",
+      "motivation": "Determining the possible joint counts reveals how the number of negative lines in one linear four-qubit doily constrains the count in its polar partner.",
+      "statement": "Which unordered pairs of negative-line counts occur for a linear four-qubit doily and its polar partner? Let $n(U)$ be the number of negative lines in the doily of $U$. Record the counts as the ordered pair $(\\min(n(U),n(U^\\perp)),\\max(n(U),n(U^\\perp)))$ so that an equal-count pair retains both entries.\n\nThe proposed complete list for the Lean target is\n$$\\{(3,3),(3,5),(3,7),(3,11),(5,5),(5,7),(7,7),(7,9),(9,9)\\}.$$\nProve that a pair of natural numbers occurs in this representation if and only if it belongs to the list.",
+      "title": "Negative-line count pairs of polar four-qubit linear doilies"
+    },
+    "zh": {
+      "contribution": "冻结命题列出九种候选负线数配对，要求证明每种配对均由某个极对实现，并且这些配对涵盖全部可能。",
+      "credit": "Axel Muller、Metod Saniga、Alain Giorgetti、Henri de Boutray 和 Frédéric Holweck 提出原问并报告了计数相等的例子。九种候选配对来自录题材料另行记录的穷举。",
+      "motivation": "分类极对能够共同实现的负线数，可以说明一个四量子比特线性 doily 的负线数对其极对偶的计数有何约束。",
+      "statement": "四量子比特线性 doily 和它的极对偶可以共同实现哪些无序负线数对？记 $n(U)$ 为 $U$ 所表示的 doily 的负线数。将一组计数写作 $(\\min(n(U),n(U^\\perp)),\\max(n(U),n(U^\\perp)))$，使两成员计数相同时也保留两个分量。\n\nLean 目标所要验证的完整列表为\n$$\\{(3,3),(3,5),(3,7),(3,11),(5,5),(5,7),(7,7),(7,9),(9,9)\\}.$$\n证明对任意一对自然数，它能按上述方式由某个极对实现，当且仅当它在列表中。",
+      "title": "四量子比特线性 doily 极对的负线数配对"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233112-AF64-FourQubitLinearDoilyPolarPairNegativeLineCounts",
+  "review_scope": {
+    "boundary_cases": "The candidate includes equal counts with both entries retained. It excludes zero and repeated line points and preserves the sorted count convention.",
+    "correspondence": {
+      "conclusion": "For every two natural numbers the candidate states an equivalence between realization as sorted negative-line counts and membership in its nine-pair list.",
+      "correspondence": "Exchanging the two published coordinates per qubit preserves the symplectic pairing and the assigned Pauli observables. The finite image counts each negative line once.",
+      "definitions": "Pages two, three and five give the ambient binary symplectic form, the canonical Pauli labels, the sign of a line and the projective span of a linear doily.",
+      "hypotheses": "The witness is a four-dimensional nondegenerate subspace in the four-qubit ambient symplectic space. Its partner is the unique orthogonal complement.",
+      "reviewer": "site-review-K7pcjq15wOu3FIfcZ702l9RDQus7JpHAxdBiQVSG4yw",
+      "scope": "The target answers the joint negative-line count question. The same paragraph separately asks about the signature graph and its edge weights, and section five has a distinct parity conjecture.",
+      "source_statement": "On page twenty of the second arXiv version, the authors ask which cardinalities of negative lines can occur in self-polar pairs of linear four-qubit doilies."
+    },
+    "dependencies": "The correspondence uses binary symplectic linear algebra and the canonical Pauli multiplication table. The Lean target imports Mathlib and defines the predicates and list directly.",
+    "domains": "The geometry is over the binary field, the phase exponent is modulo four, and the two final coordinates are natural numbers.",
+    "nonvacuity": "The disjoint pairs of coordinate qubits give mutually orthogonal linear doilies. The enumerated data provide a witness basis for each proposed count pair.",
+    "preparer": "site-publication-05b89849c20ca30ea257e4d8a9b6b35e02fe90e7",
+    "reviewer": "site-review-K7pcjq15wOu3FIfcZ702l9RDQus7JpHAxdBiQVSG4yw",
+    "source_sha256": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0",
+    "target_digest": "405c4a36faf96d3a1227f12780f8abdf9f31c0bbe9777b23f88343277a6f22ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Axel Muller",
+      "Metod Saniga",
+      "Alain Giorgetti",
+      "Henri de Boutray",
+      "Frédéric Holweck"
+    ],
+    "locator": "Section Six, Conclusion, first substantive paragraph, starting on page nineteen and continuing on page twenty. The question about cardinalities of negative lines occurs on page twenty. The ambient pairing, observable labels and negative lines are defined in Section One, pages two and three. Linear doilies are defined in Section Two, subsection Two, page five.",
+    "path": "README.md",
+    "prior_credit": "The five authors pose the joint negative-line count question and report several pairs whose two members have equal negative-line counts. They tabulate counts for individual doilies in Appendix B. The proposed list for the Lean target comes from a separate exhaustive enumeration of polar pairs.",
+    "revision": "05b89849c20ca30ea257e4d8a9b6b35e02fe90e7",
+    "sha256": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0"
+  },
+  "source_digest": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0",
+  "sources": {
+    "README.md": {
+      "sha256": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let V := Fin 4 → ZMod 2 × ZMod 2\n  let pairing (u v : V) : ZMod 2 :=\n    Finset.sum Finset.univ fun j : Fin 4 =>\n      (u j).1 * (v j).2 + (u j).2 * (v j).1\n  let isLinearDoily (U : Submodule (ZMod 2) V) : Prop :=\n    Module.finrank (ZMod 2) U = 4 ∧\n      ∀ u ∈ U, (∀ v ∈ U, pairing u v = 0) → u = 0\n  let inPolarPartner (U : Submodule (ZMod 2) V) (v : V) : Prop :=\n    ∀ u ∈ U, pairing v u = 0\n\n  -- Binary labels record the X and Z exponents in that order.\n  -- The canonical Pauli matrix with both exponents equal to one is iXZ.\n  let bitProduct (u : ZMod 2 × ZMod 2) : ZMod 4 :=\n    ((u.1.val * u.2.val : ℕ) : ZMod 4)\n  let localExponent (u v : ZMod 2 × ZMod 2) : ZMod 4 :=\n    bitProduct u + bitProduct v - bitProduct (u + v) +\n      2 * ((u.2.val * v.1.val : ℕ) : ZMod 4)\n  let negativeLineCount (points : V → Prop) : ℕ :=\n    let representatives := (Finset.univ : Finset (V × V)).filter fun p =>\n      points p.1 ∧ points p.2 ∧ p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ p.1 ≠ p.2 ∧\n        pairing p.1 p.2 = 0 ∧\n        (Finset.sum Finset.univ fun j : Fin 4 => localExponent (p.1 j) (p.2 j)) = 2\n    -- The image counts each unordered triple once.\n    (representatives.image fun p => ({p.1, p.2, p.1 + p.2} : Finset V)).card\n\n  let possiblePairs : Finset (ℕ × ℕ) :=\n    {(3, 3), (3, 5), (3, 7), (3, 11), (5, 5), (5, 7), (7, 7), (7, 9), (9, 9)}\n  exact ∀ m n : ℕ,\n    (∃ U : Submodule (ZMod 2) V,\n      let first := negativeLineCount fun v => v ∈ U\n      let second := negativeLineCount (inPolarPartner U)\n      isLinearDoily U ∧ min first second = m ∧ max first second = n) ↔\n    (m, n) ∈ possiblePairs\n",
+    "state": "preparing",
+    "target_digest": "405c4a36faf96d3a1227f12780f8abdf9f31c0bbe9777b23f88343277a6f22ff"
+  },
+  "target_id": "proposition"
+}

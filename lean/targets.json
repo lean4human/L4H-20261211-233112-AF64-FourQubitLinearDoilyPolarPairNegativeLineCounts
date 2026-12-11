@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233112-AF64-FourQubitLinearDoilyPolarPairNegativeLineCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which unordered pairs of negative-line counts occur for a linear four-qubit doily and its polar partner? Let $n(U)$ be the number of negative lines in the doily of $U$. Record the counts as the ordered pair $(\\min(n(U),n(U^\\perp)),\\max(n(U),n(U^\\perp)))$ so that an equal-count pair retains both entries.\n\nThe proposed complete list for the Lean target is\n$$\\{(3,3),(3,5),(3,7),(3,11),(5,5),(5,7),(7,7),(7,9),(9,9)\\}.$$\nProve that a pair of natural numbers occurs in this representation if and only if it belongs to the list.",
+          "title": "Negative-line count pairs of polar four-qubit linear doilies",
+          "value": "With the smaller count first, the proposed pairs are three with three, three with five, three with seven, three with eleven, five with five, five with seven, seven with seven, seven with nine, and nine with nine."
+        },
+        "zh": {
+          "statement": "四量子比特线性 doily 和它的极对偶可以共同实现哪些无序负线数对？记 $n(U)$ 为 $U$ 所表示的 doily 的负线数。将一组计数写作 $(\\min(n(U),n(U^\\perp)),\\max(n(U),n(U^\\perp)))$，使两成员计数相同时也保留两个分量。\n\nLean 目标所要验证的完整列表为\n$$\\{(3,3),(3,5),(3,7),(3,11),(5,5),(5,7),(7,7),(7,9),(9,9)\\}.$$\n证明对任意一对自然数，它能按上述方式由某个极对实现，当且仅当它在列表中。",
+          "title": "四量子比特线性 doily 极对的负线数配对",
+          "value": "将较小的计数写在前面，拟验证的配对为三与三、三与五、三与七、三与十一、五与五、五与七、七与七、七与九，以及九与九。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Axel Muller",
+          "Metod Saniga",
+          "Alain Giorgetti",
+          "Henri de Boutray",
+          "Frédéric Holweck"
+        ],
+        "locator": "Section Six, Conclusion, first substantive paragraph, starting on page nineteen and continuing on page twenty. The question about cardinalities of negative lines occurs on page twenty. The ambient pairing, observable labels and negative lines are defined in Section One, pages two and three. Linear doilies are defined in Section Two, subsection Two, page five.",
+        "path": "README.md",
+        "prior_credit": "The five authors pose the joint negative-line count question and report several pairs whose two members have equal negative-line counts. They tabulate counts for individual doilies in Appendix B. The proposed list for the Lean target comes from a separate exhaustive enumeration of polar pairs.",
+        "revision": "05b89849c20ca30ea257e4d8a9b6b35e02fe90e7",
+        "sha256": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0"
+      },
+      "state": "preparing",
+      "target_digest": "405c4a36faf96d3a1227f12780f8abdf9f31c0bbe9777b23f88343277a6f22ff"
+    }
+  }
 }

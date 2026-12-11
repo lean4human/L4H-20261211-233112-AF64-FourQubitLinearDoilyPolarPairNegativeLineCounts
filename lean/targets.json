@@ -24,6 +24,30 @@
           "value": "将较小的计数写在前面，拟验证的配对为三与三、三与五、三与七、三与十一、五与五、五与七、七与七、七与九，以及九与九。"
         }
       },
+      "review": {
+        "boundary_cases": "The candidate includes equal counts with both entries retained. It excludes zero and repeated line points and preserves the sorted count convention.",
+        "correspondence": {
+          "conclusion": "For every two natural numbers the candidate states an equivalence between realization as sorted negative-line counts and membership in its nine-pair list.",
+          "correspondence": "Exchanging the two published coordinates per qubit preserves the symplectic pairing and the assigned Pauli observables. The finite image counts each negative line once.",
+          "definitions": "Pages two, three and five give the ambient binary symplectic form, the canonical Pauli labels, the sign of a line and the projective span of a linear doily.",
+          "hypotheses": "The witness is a four-dimensional nondegenerate subspace in the four-qubit ambient symplectic space. Its partner is the unique orthogonal complement.",
+          "reviewer": "site-review-K7pcjq15wOu3FIfcZ702l9RDQus7JpHAxdBiQVSG4yw",
+          "scope": "The target answers the joint negative-line count question. The same paragraph separately asks about the signature graph and its edge weights, and section five has a distinct parity conjecture.",
+          "source_statement": "On page twenty of the second arXiv version, the authors ask which cardinalities of negative lines can occur in self-polar pairs of linear four-qubit doilies."
+        },
+        "dependencies": "The correspondence uses binary symplectic linear algebra and the canonical Pauli multiplication table. The Lean target imports Mathlib and defines the predicates and list directly.",
+        "domains": "The geometry is over the binary field, the phase exponent is modulo four, and the two final coordinates are natural numbers.",
+        "evidence": {
+          "audit_sha256": "9f91d2b78dfc310628c61b4e407cd3102e4cf4893e003504087abcbdea5f5995",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28b9a69cb243ae9cf94cee038ccf9718884127c03f76e426ab3eb64b7b2c9e3d"
+        },
+        "nonvacuity": "The disjoint pairs of coordinate qubits give mutually orthogonal linear doilies. The enumerated data provide a witness basis for each proposed count pair.",
+        "preparer": "site-publication-05b89849c20ca30ea257e4d8a9b6b35e02fe90e7",
+        "reviewer": "site-review-K7pcjq15wOu3FIfcZ702l9RDQus7JpHAxdBiQVSG4yw",
+        "source_sha256": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0",
+        "target_digest": "405c4a36faf96d3a1227f12780f8abdf9f31c0bbe9777b23f88343277a6f22ff"
+      },
       "source": {
         "authors": [
           "Axel Muller",
@@ -38,7 +62,7 @@
         "revision": "05b89849c20ca30ea257e4d8a9b6b35e02fe90e7",
         "sha256": "d02557b5c967de84257ea7eec795e5845fe31e408d2f9375066d8a2c9f000aa0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "405c4a36faf96d3a1227f12780f8abdf9f31c0bbe9777b23f88343277a6f22ff"
     }
   }
